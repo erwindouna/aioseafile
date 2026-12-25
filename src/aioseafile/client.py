@@ -281,8 +281,9 @@ class SeafileClient:
             msg = f"Error {response.status} for {METH_POST} {url}: {result}"
             raise SeafileConnectionError(msg)
 
-        self._token = result["token"]
-        return self._token
+        token: str = result["token"]
+        self._token = token
+        return token
 
     async def close(self) -> None:
         """Close open client session."""
